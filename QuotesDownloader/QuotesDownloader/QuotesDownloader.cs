@@ -174,7 +174,7 @@
 
                 if (quoteClient != null)
                 {
-                    this.quoteClient.Disconnect("Disconnecting");
+                    this.quoteClient.Disconnect(SoftFX.Net.Core.Reason.ClientRequest("Disconnecting"));
                     this.quoteClient.Dispose();
                     this.quoteClient = null;
                 }
@@ -438,7 +438,7 @@
         {
             if (this.quoteClient != null)
             {
-                this.quoteClient.Disconnect("QuotesDownloader");
+                this.quoteClient.Disconnect(SoftFX.Net.Core.Reason.ClientRequest("QuotesDownloader"));
                 this.quoteClient.Dispose();
             }
         }

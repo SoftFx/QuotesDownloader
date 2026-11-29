@@ -9,12 +9,11 @@
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main(string[] args)
+        static int Main(string[] args)
         {
             if (args.Length > 0)
-                ConsoleDownloader.ConsoleMain(args);
-            else
-                try
+                return ConsoleDownloader.ConsoleMain(args);
+            try
                 {
                     Application.EnableVisualStyles();
                     Application.SetCompatibleTextRenderingDefault(false);
@@ -23,7 +22,9 @@
                 catch (System.Exception ex)
                 {
                     MessageBox.Show(ex.Message, "QuotesDownloader", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return 1;
                 }
+            return 0;
         }
     }
 }
