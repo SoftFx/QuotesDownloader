@@ -174,7 +174,7 @@
 
                 if (quoteClient != null)
                 {
-                    this.quoteClient.Disconnect("Disconnecting");
+                    this.quoteClient.Disconnect(SoftFX.Net.Core.Reason.ClientRequest("Disconnecting"));
                     this.quoteClient.Dispose();
                     this.quoteClient = null;
                 }
@@ -289,6 +289,12 @@
                 isDownloaded = false;
                 Log("Downloads aborted");
                 isCanceled = false;
+                return;
+            }
+            if (!_symbols.Any(x => x.Value))
+            {
+                // nothing would start and OnFinish would never fire: the form stayed in "Break" forever
+                Log("No symbols selected: tick at least one symbol in the list on the right");
                 return;
             }
             isDownloaded = true;
@@ -438,7 +444,7 @@
         {
             if (this.quoteClient != null)
             {
-                this.quoteClient.Disconnect("QuotesDownloader");
+                this.quoteClient.Disconnect(SoftFX.Net.Core.Reason.ClientRequest("QuotesDownloader"));
                 this.quoteClient.Dispose();
             }
         }
