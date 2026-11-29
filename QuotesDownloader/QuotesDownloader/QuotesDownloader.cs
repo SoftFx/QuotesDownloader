@@ -291,6 +291,12 @@
                 isCanceled = false;
                 return;
             }
+            if (!_symbols.Any(x => x.Value))
+            {
+                // nothing would start and OnFinish would never fire: the form stayed in "Break" forever
+                Log("No symbols selected: tick at least one symbol in the list on the right");
+                return;
+            }
             isDownloaded = true;
             this.m_download.Text = "Break";
             this.m_browse.Enabled = false;
